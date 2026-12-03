@@ -348,3 +348,11 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .slide:not(.activo) .a, .slide:not(.activo) .foco, .slide:not(.activo) .glow-capas, .slide:not(.activo) .brillo-capa { animation: none !important; }
 .slide:not(.cerca) .slide-fondo .e { animation: none !important; }
 .heroe .celebra > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Estilo Rayos: patrón de logos y rayos como capas que solo se mueven (sin redibujar) */
+.patron-html { position: absolute; left: 0; width: 100%; background-repeat: repeat; animation: patron-baja 14s linear infinite; }
+@keyframes patron-baja { from { transform: translateY(0); } to { transform: translateY(var(--p, 0)); } }
+.rayos-html { position: absolute; border-radius: 50%; transform-origin: 50% 50%;
+  background: repeating-conic-gradient(from 90deg, var(--c) 0deg 4.3deg, transparent 4.7deg 12.6deg, var(--c) 12.857deg);
+  -webkit-mask: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.3) 50%, transparent 100%); mask: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.3) 50%, transparent 100%); }
+.slide:not(.activo) .patron-html { animation: none !important; }

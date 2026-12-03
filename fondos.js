@@ -35,6 +35,22 @@
   const vignette = (u) => `<rect x="0" y="${H - 340}" width="${W}" height="340" fill="url(#${u}-vig)"/>`;
 
   // patrón del isotipo que baja sin fin (periodo = 2 filas)
+  // Separa el SVG en dos para meter capas HTML en medio (mismo orden de dibujo que antes)
+  const CORTE = '<!--corte-->';
+  // Patrón de logos y rayos del estilo Rayos como capas HTML: el teléfono solo los mueve, no los redibuja.
+  const tileLogos = (size, gap) => {
+    const sc = (size / 77).toFixed(4);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${gap}" height="${gap * 2}" viewBox="0 0 ${gap} ${gap * 2}"><g fill="#fff"><path transform="translate(10 0) scale(${sc})" d="${window.ISO_PATH}"/><path transform="translate(${10 + gap / 2} ${gap}) scale(${sc})" d="${window.ISO_PATH}"/></g></svg>`;
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  };
+  const rayosHTML = (A) => {
+    const gap = 64, tw = gap / W * 100, th = gap * 2 / H * 100, alto = 100 + th * 2;
+    return `<div class="e focos-e" style="--d:.1s"><div class="focos">
+      <div class="patron-html" style="opacity:.06;top:${-th * 2}%;height:${alto}%;background-image:${tileLogos(22, gap)};background-size:${tw}% ${th / alto * 100}%;background-position:0 0;--p:${th / alto * 100}%"></div>
+      </div></div><div class="e focos-e" style="--d:.15s"><div class="focos">
+      <div class="rayos-html a gira" style="--t:90s;opacity:.22;left:${(CX - 420) / W * 100}%;top:${(CY - 420) / H * 100}%;width:${840 / W * 100}%;height:${840 / H * 100}%;--c:${A}"></div>
+      </div></div>`;
+  };
   function patron(op, size, gap, t) {
     let s = '';
     const sc = size / 77;
@@ -60,8 +76,7 @@
         .map(([x, y, r], i) => `<circle class="a brilla" style="--t:${2.4 + i * .3}s;--dl:-${i * .7}s" cx="${x}" cy="${y}" r="${r * 1.8}" fill="url(#${u}-bk)"/>`).join('');
       return e(0, `<ellipse class="a bloom" style="--t:6s;--s:1.08" cx="${CX}" cy="${CY - 20}" rx="290" ry="290" fill="url(#${u}-ga)"/>`)
         + e(.05, `<circle class="a flota" style="--t:7s;--y:-20px" cx="360" cy="620" r="190" fill="url(#${u}-gb)"/><circle class="a flota" style="--t:9s;--y:16px" cx="-10" cy="390" r="160" fill="url(#${u}-ga2)"/>`)
-        + e(.1, patron(.06, 22, 64, 14))
-        + e(.15, `<g opacity=".22"><path class="a gira" style="--t:90s" d="${rays}" fill="url(#${u}-ray)"/></g>`)
+        + CORTE
         + e(.2, [150, 215, 290, 370].map((r, i) => `<circle class="a pulso" style="--t:${3 + i}s;--s:1.04;--dl:-${i * .6}s" cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="#fff" stroke-opacity="${[.14, .09, .06, .04][i]}" stroke-width="1.5"/>`).join(''))
         + e(.25, `<path class="a bloom" style="--t:5s;--s:1" d="M240 -20L330 -20L120 420L60 420Z" fill="url(#${u}-haz)"/>`)
         + e(.3, sq + sqf) + e(.35, bokeh) + vignette(u);
@@ -173,7 +188,13 @@
   window.fondoSVG = function (estilo, color, u) {
     seed = 7 + u.length * 13 + u.charCodeAt(u.length - 1);
     const [A, B] = COL[color] || COL.Naranja;
-    return `<svg class="deco" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs(u, A, B)}${ESTILOS[estilo](u, A, B)}</svg>` + (estilo === 'Escenario' ? focos(B, u) : '');
+    const cuerpo = ESTILOS[estilo](u, A, B);
+    const abrir = `<svg class="deco" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`;
+    if (cuerpo.includes(CORTE)) {
+      const [abajo, arriba] = cuerpo.split(CORTE);
+      return `${abrir}${defs(u, A, B)}${abajo}</svg>` + rayosHTML(A) + `${abrir}${arriba}</svg>`;
+    }
+    return `${abrir}${defs(u, A, B)}${cuerpo}</svg>` + (estilo === 'Escenario' ? focos(B, u) : '');
   };
 
   // Decoración de celebración detrás de la imagen central ("Decoración / Compartir")
