@@ -4,6 +4,7 @@
   --bg-base: #1b1d22;
   --bg-surface: #2a2d34;
   --bg-overlay: rgba(27, 29, 34, 0.6);
+  --bg-surface-low: #3e444e;
   --text-primary: #ffffff;
   --text-secondary: #b4bac5;
   --text-tertiary: #8b95a5;
@@ -69,9 +70,8 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 }
 #encabezado .logo { width: 96px; height: auto; display: block; }
 .chip-anio {
-  background: var(--bg-overlay); border-radius: var(--radius-full);
+  background: rgba(27, 29, 34, .72); border-radius: var(--radius-full);
   padding: 4px 10px; font-size: 12px; line-height: 18px; font-weight: 600;
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
 
 #progreso {
@@ -109,6 +109,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .btn-secundario.grande { height: 38px; width: 100%; }
 .btn-primario { background: var(--primary); color: #fff; height: 40px; width: 100%; padding: 8px 16px; }
 .btn-primario:hover { background: var(--primary-hover); }
+.btn-primario.chico { width: auto; height: 36px; }
 
 .desliza {
   display: flex; align-items: center; gap: 4px;
@@ -149,7 +150,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .heroe .ilus.capas { height: min(var(--w), calc(100% + 56px)); }
 .heroe .ilus.capas img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
 .heroe .ilus.capas img.a { transform-box: border-box; }
-.heroe .ilus.capas .brillo-capa { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 60%, transparent) 0%, color-mix(in srgb, var(--c) 18%, transparent) 38%, transparent 66%); mix-blend-mode: screen; }
+.heroe .ilus.capas .brillo-capa { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 60%, transparent) 0%, color-mix(in srgb, var(--c) 18%, transparent) 38%, transparent 66%); }
 .heroe .ilus.capas .brillo-capa.a { transform-origin: 50% 50%; animation-name: bloom-c; }
 @keyframes bloom-c { 0%,100% { opacity: .15; transform: translate(-50%, -50%) scale(.8); } 50% { opacity: .75; transform: translate(-50%, -50%) scale(var(--s, 1.3)); } }
 .destello { animation: destello var(--t, 2s) var(--ease-soft) infinite var(--dl, 0s); }
@@ -176,12 +177,12 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 @keyframes text-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
 
 .chips { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.chip { background: var(--bg-overlay); border-radius: var(--radius-full); padding: 6px 12px; display: inline-flex; gap: 6px; font-size: 12px; line-height: 18px; }
+.chip { background: var(--bg-surface-low); border-radius: var(--radius-full); padding: 6px 12px; display: inline-flex; gap: 6px; font-size: 12px; line-height: 18px; }
 .chip .l { color: var(--text-secondary); font-weight: 500; }
 .chip .v { font-weight: 600; }
 
 .stats { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.stat { background: var(--bg-overlay); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.stat { background: var(--bg-surface-low); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 4px; text-align: left; }
 /* Figma 264:48862: ícono y valor en la misma fila, etiqueta debajo */
 .stat .cab { display: flex; align-items: center; gap: 6px; }
 .stat .cab svg { flex: none; }
@@ -193,7 +194,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .barra { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 18px; font-weight: 600; }
 .barra .n { width: 56px; }
 .barra .p { width: 40px; text-align: right; }
-.barra .pista { flex: 1; height: 8px; border-radius: 8px; background: var(--bg-overlay); overflow: hidden; }
+.barra .pista { flex: 1; height: 8px; border-radius: 8px; background: var(--bg-surface-low); overflow: hidden; }
 .barra .relleno { display: block; height: 100%; border-radius: 8px; background: var(--c); width: var(--pct); transform-origin: left; transform: scaleX(0); }
 .slide.activo .barra .relleno { animation: grow 1.1s var(--ease-out) both; animation-delay: calc(1.3s + var(--i, 0) * .12s); }
 @keyframes grow { to { transform: scaleX(1); } }
@@ -209,12 +210,12 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 @keyframes grow-y { to { transform: scaleY(1); } }
 @keyframes glow-bar { 0%,100% { box-shadow: 0 0 0 rgba(255,122,11,0); } 50% { box-shadow: 0 0 14px rgba(255,122,11,.8); } }
 
-.tarjeta-resumen { position: relative; width: 100%; background: var(--bg-overlay); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; gap: 8px;
-  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.tarjeta-resumen { position: relative; width: 100%; background: var(--bg-surface-low); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; gap: 8px;
+ }
 .tarjeta-resumen h3 { font-size: 20px; line-height: 30px; font-weight: 700; text-align: center; }
 .fila { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 .fila:last-child { border-bottom: 0; padding-bottom: 0; }
-.fila .l { font-size: 12px; line-height: 18px; font-weight: 500; color: var(--text-secondary); }
+.fila .l { font-size: 12px; line-height: 18px; font-weight: 500; color: var(--text-primary); }
 .fila .v { font-size: 16px; line-height: 22px; font-weight: 700; }
 .fila .v.oro { color: var(--reward); }
 .slide.final .heroe .ilus { width: 100%; height: auto; aspect-ratio: auto; }
@@ -331,13 +332,19 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .heroe .ilus.capas .metal { position: absolute; inset: 0; overflow: hidden; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
 .heroe .ilus.capas .metal::before { content: ''; position: absolute; inset: 0; mix-blend-mode: soft-light;
   background: linear-gradient(135deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 30%, rgba(80,40,0,.55) 52%, rgba(255,255,255,.55) 70%, rgba(80,40,0,.5) 100%); }
-.heroe .ilus.capas .metal i { position: absolute; top: -10%; bottom: -10%; left: 0; width: 18%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.85), rgba(255,255,255,0)); mix-blend-mode: screen; animation: barrido 2.8s var(--ease-soft) infinite; }
+.heroe .ilus.capas .metal i { position: absolute; top: -10%; bottom: -10%; left: 0; width: 18%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.6), rgba(255,255,255,0)); animation: barrido 2.8s var(--ease-soft) infinite; }
 @keyframes barrido { 0%,45% { transform: translateX(-120%) skewX(-18deg); } 80%,100% { transform: translateX(560%) skewX(-18deg); } }
 
 /* reflectores del fondo "Escenario" con desenfoque (capas HTML para que el desenfoque lo haga la GPU) */
 .slide-fondo { container-type: size; }
 .focos-e { position: absolute; inset: 0; }
 .focos { position: absolute; left: 50%; top: 50%; width: max(100cqw, calc(100cqh * 375 / 675)); height: max(100cqh, calc(100cqw * 675 / 375)); transform: translate(-50%, -50%); pointer-events: none; }
-.foco { position: absolute; filter: blur(16px); will-change: transform; transform-origin: var(--o); }
-.foco i { position: absolute; inset: 0; background: linear-gradient(180deg, var(--c) 0%, transparent 100%); }
+.foco { position: absolute; transform-origin: var(--o); }
+.foco svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .slide:not(.cerca) .foco { animation-play-state: paused; }
+
+/* ---------- Rendimiento ---------- */
+/* solo la vista en pantalla anima; el resto queda quieto y sin capas gráficas (menos trabajo y memoria → sin bloques negros) */
+.slide:not(.activo) .a, .slide:not(.activo) .foco, .slide:not(.activo) .glow-capas, .slide:not(.activo) .brillo-capa { animation: none !important; }
+.slide:not(.cerca) .slide-fondo .e { animation: none !important; }
+.heroe .celebra > svg { position: absolute; inset: 0; width: 100%; height: 100%; }

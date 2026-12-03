@@ -160,14 +160,20 @@
 
   // Reflectores del estilo Escenario: divs con desenfoque (más suaves y baratos de animar que un filtro SVG)
   const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
-  const focos = (B) => `<div class="e focos-e" style="--d:.05s"><div class="focos">
-    <div class="foco a vaiven" style="left:-10.7%;top:-4.4%;width:80%;height:77%;--o:15% 0%;--t:5s;--r:9deg;--c:rgba(255,255,255,.3)"><i style="clip-path:polygon(0 0,20% 0,100% 100%,40% 100%);"></i></div>
-    <div class="foco a vaiven" style="left:30.7%;top:-4.4%;width:80%;height:77%;--o:85% 0%;--t:5s;--r:-9deg;--dl:-2.5s;--c:rgba(255,255,255,.3)"><i style="clip-path:polygon(80% 0,100% 0,60% 100%,0 100%);"></i></div>
-    <div class="foco a vaiven" style="left:20.5%;top:-5.9%;width:58.7%;height:71.1%;--o:50% 0%;--t:7s;--r:5deg;--c:${hexA(B, .4)}"><i style="clip-path:polygon(40.9% 0,59.1% 0,100% 100%,0 100%);"></i></div></div></div>`;
+  // Reflectores del estilo Escenario. El desenfoque va "horneado" dentro del SVG (se dibuja una vez);
+  // el teléfono solo mueve la capa. Antes era un filtro CSS que se recalculaba en cada cuadro.
+  const cono = (u, k, pts, c, sd) => `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>
+      <linearGradient id="${u}-fc${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>
+      <filter id="${u}-fb${k}" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="${sd}"/></filter></defs>
+      <polygon points="${pts}" fill="url(#${u}-fc${k})" filter="url(#${u}-fb${k})"/></svg>`;
+  const focos = (B, u) => `<div class="e focos-e" style="--d:.05s"><div class="focos">
+    <div class="foco a vaiven" style="left:-10.7%;top:-4.4%;width:80%;height:77%;--o:15% 0%;--t:5s;--r:9deg">${cono(u, 1, '0,0 20,0 100,100 40,100', 'rgba(255,255,255,.3)', '5.3 2.5')}</div>
+    <div class="foco a vaiven" style="left:30.7%;top:-4.4%;width:80%;height:77%;--o:85% 0%;--t:5s;--r:-9deg;--dl:-2.5s">${cono(u, 2, '80,0 100,0 60,100 0,100', 'rgba(255,255,255,.3)', '5.3 2.5')}</div>
+    <div class="foco a vaiven" style="left:20.5%;top:-5.9%;width:58.7%;height:71.1%;--o:50% 0%;--t:7s;--r:5deg">${cono(u, 3, '40.9,0 59.1,0 100,100 0,100', hexA(B, .4), '7.3 2.7')}</div></div></div>`;
   window.fondoSVG = function (estilo, color, u) {
     seed = 7 + u.length * 13 + u.charCodeAt(u.length - 1);
     const [A, B] = COL[color] || COL.Naranja;
-    return `<svg class="deco" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs(u, A, B)}${ESTILOS[estilo](u, A, B)}</svg>` + (estilo === 'Escenario' ? focos(B) : '');
+    return `<svg class="deco" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs(u, A, B)}${ESTILOS[estilo](u, A, B)}</svg>` + (estilo === 'Escenario' ? focos(B, u) : '');
   };
 
   // Decoración de celebración detrás de la imagen central ("Decoración / Compartir")
