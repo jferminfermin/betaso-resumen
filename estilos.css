@@ -18,14 +18,18 @@
   --ease-soft: cubic-bezier(0.45, 0, 0.55, 1);
   --header-h: 72px;
   --footer-h: 146px;
-  --app-w: min(100vw, 430px);
+  --app-w: 100vw;
+  --pag-0: #a1360b; --pag-1: #812e0d;
   font-family: 'Poppins', system-ui, sans-serif;
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: #0e0f12; overflow: hidden; }
+/* la página toma el color de la vista activa: sin barras negras alrededor del #app en ningún tamaño de pantalla */
+html { background: #1b1d22; }
+html, body { height: 100%; overflow: hidden; }
+body { background: linear-gradient(180deg, var(--pag-0) 0%, var(--pag-1) 50%, #1b1d22 100%) fixed; }
 body { display: flex; justify-content: center; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
@@ -37,9 +41,12 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   background: var(--bg-base);
   isolation: isolate;
 }
+/* pantallas anchas (tablet/escritorio): columna centrada; los lados muestran solo el color de la vista */
 @media (min-width: 600px) {
-  body { align-items: center; }
-  #app { height: min(100dvh, 900px); border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  :root { --app-w: 480px; }
+  #app { overflow: visible; background: transparent; }
+  #fondos { position: fixed; }
+  .slide-fondo { -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
 }
 
 /* ---------- Fondos (capa fija, cross-fade de color) ---------- */
@@ -224,7 +231,6 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .a { transform-box: fill-box; transform-origin: var(--o, 50% 50%); }
 .slide:not(.activo) .heroe * { animation-play-state: paused; }
 .flota   { animation: flota var(--t, 3s) var(--ease-soft) infinite var(--dl, 0s); }
-.bob     { animation: bob var(--t, 2.2s) var(--ease-soft) infinite var(--dl, 0s); }
 .vaiven  { animation: vaiven var(--t, 2.6s) var(--ease-soft) infinite var(--dl, 0s); }
 .meneo   { animation: meneo var(--t, 1.4s) var(--ease-soft) infinite var(--dl, 0s); }
 .aleteo  { animation: aleteo var(--t, .9s) var(--ease-soft) infinite var(--dl, 0s); }
@@ -238,18 +244,12 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .llama   { animation: llama var(--t, .8s) var(--ease-soft) infinite alternate var(--dl, 0s); }
 .salto   { animation: salto var(--t, 1.6s) var(--ease-out) infinite var(--dl, 0s); }
 .sube    { animation: sube var(--t, 2.2s) ease-in infinite var(--dl, 0s); }
-.moneda  { animation: moneda var(--t, 2.4s) var(--ease-soft) infinite var(--dl, 0s); }
-.golpe-i { animation: golpe-i var(--t, 1.6s) var(--ease-out) infinite var(--dl, 0s); }
-.golpe-d { animation: golpe-d var(--t, 1.6s) var(--ease-out) infinite var(--dl, 0s); }
-.impacto { animation: impacto var(--t, 1.6s) ease-out infinite var(--dl, 0s); }
-.dibuja  { stroke-dasharray: var(--len, 200); animation: dibuja var(--t, 3s) var(--ease-soft) infinite var(--dl, 0s); }
 .abanico { animation: abanico var(--t, 2.8s) var(--ease-soft) infinite var(--dl, 0s); }
 .rueda   { animation: rueda var(--t, 2.6s) var(--ease-out) infinite var(--dl, 0s); }
 .cae     { animation: cae var(--t, 6s) linear infinite var(--dl, 0s); }
 .deriva  { animation: deriva var(--t, 8s) linear infinite var(--dl, 0s); }
 .sombra  { animation: sombra var(--t, 3s) var(--ease-soft) infinite var(--dl, 0s); }
 .hoja    { animation: hoja var(--t, 3s) var(--ease-soft) infinite var(--dl, 0s); }
-.boca    { animation: boca var(--t, 1.2s) var(--ease-soft) infinite var(--dl, 0s); }
 .pasa    { animation: pasa var(--t, 3.2s) var(--ease-soft) infinite var(--dl, 0s); }
 .cinta   { animation: cinta var(--t, 1.8s) var(--ease-soft) infinite var(--dl, 0s); }
 .rebota  { animation: rebota var(--t, 1.2s) var(--ease-out) infinite var(--dl, 0s); }
@@ -257,14 +257,9 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 
 .parpadea { animation: parpadea var(--t, 2s) var(--ease-soft) infinite var(--dl, 0s); }
 .ondea   { animation: ondea var(--t, 3s) ease-out infinite var(--dl, 0s); }
-.avanza  { animation: avanza var(--t, 4s) cubic-bezier(.55,0,1,.45) infinite var(--dl, 0s); }
-.marcha  { animation: marcha 1.2s linear infinite; }
 @keyframes parpadea { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
 @keyframes ondea { 0% { transform: scale(.7); opacity: 0; } 25% { opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
-@keyframes avanza { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .7; } 100% { transform: translateY(320px); opacity: .15; } }
-@keyframes marcha { to { stroke-dashoffset: -28; } }
 @keyframes flota { 0%,100% { transform: translateY(0); } 50% { transform: translateY(var(--y, -6px)); } }
-@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(var(--y, -3px)); } }
 @keyframes vaiven { 0%,100% { transform: rotate(calc(var(--r, 4deg) * -1)); } 50% { transform: rotate(var(--r, 4deg)); } }
 @keyframes meneo { 0%,100% { transform: rotate(0); } 25% { transform: rotate(calc(var(--r, 8deg) * -1)); } 75% { transform: rotate(var(--r, 8deg)); } }
 @keyframes aleteo { 0%,100% { transform: rotate(0); } 50% { transform: rotate(var(--r, -14deg)) translateY(-1px); } }
@@ -277,18 +272,12 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 @keyframes llama { 0% { transform: scale(1, 1) skewX(0); } 50% { transform: scale(.96, 1.06) skewX(2deg); } 100% { transform: scale(1.03, .96) skewX(-2deg); } }
 @keyframes salto { 0%,60%,100% { transform: translateY(0) scale(1); } 20% { transform: translateY(var(--y, -12px)) scale(.96, 1.04); } 40% { transform: translateY(0) scale(1.06, .94); } }
 @keyframes sube { 0% { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--y, -40px)) scale(1); } }
-@keyframes moneda { 0%,100% { transform: translateY(0) scaleX(1); } 25% { transform: translateY(var(--y, -14px)) scaleX(.15); } 50% { transform: translateY(var(--y, -14px)) scaleX(1); } 75% { transform: translateY(0) scaleX(1); } }
-@keyframes golpe-i { 0%,100% { transform: translateX(0) rotate(0); } 45% { transform: translateX(-10px) rotate(-6deg); } 60% { transform: translateX(6px) rotate(3deg); } }
-@keyframes golpe-d { 0%,100% { transform: translateX(0) rotate(0); } 45% { transform: translateX(10px) rotate(6deg); } 60% { transform: translateX(-6px) rotate(-3deg); } }
-@keyframes impacto { 0%,50% { opacity: 0; transform: scale(.5); } 62% { opacity: 1; transform: scale(1.15); } 85%,100% { opacity: 0; transform: scale(1.3); } }
-@keyframes dibuja { 0% { stroke-dashoffset: var(--len, 200); } 45%,80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: calc(var(--len, 200) * -1); } }
 @keyframes abanico { 0%,100% { transform: rotate(var(--r0, 0deg)); } 50% { transform: rotate(var(--r1, 6deg)); } }
 @keyframes rueda { 0%,100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-22px) rotate(180deg); } 55% { transform: translateY(0) rotate(360deg); } 65% { transform: translateY(-4px) rotate(360deg); } 75% { transform: translateY(0) rotate(360deg); } }
 @keyframes cae { from { transform: translateY(-40px) rotate(0); } to { transform: translateY(740px) rotate(var(--r, 540deg)); } }
 @keyframes deriva { from { transform: translate(0, 0); } to { transform: translate(var(--x, 0), var(--y, 128px)); } }
 @keyframes sombra { 0%,100% { transform: scale(1); opacity: .45; } 50% { transform: scale(.85); opacity: .28; } }
 @keyframes hoja { 0%,100% { transform: rotate(0); } 50% { transform: rotate(var(--r, 10deg)); } }
-@keyframes boca { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(.6); } }
 @keyframes pasa { 0%,55% { transform: translateX(var(--x0, -140%)) skewX(-20deg); } 85%,100% { transform: translateX(var(--x1, 140%)) skewX(-20deg); } }
 @keyframes cinta { 0%,100% { transform: skewY(0) scaleY(1); } 50% { transform: skewY(var(--k, 4deg)) scaleY(1.04); } }
 @keyframes rebota { 0%,100% { transform: translateY(0) scale(1); } 30% { transform: translateY(var(--y, -5px)) scale(1.15); } 60% { transform: translateY(0) scale(.95); } }
@@ -320,13 +309,6 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .boca-abre { animation: boca-abre var(--t, 2s) var(--ease-soft) infinite var(--dl, 0s); }
 @keyframes boca-abre { 0%,12% { transform: scale(.88, .45); } 45%,78% { transform: scale(1, 1); } 100% { transform: scale(.88, .45); } }
 
-/* monedas: saltan todas y caen una por una (de abajo hacia arriba); la de arriba se mece en el aire y se endereza al aterrizar */
-.pila { animation: var(--pila) var(--t, 3.4s) ease-in-out infinite var(--dl, 0s); }
-.pila4 { --pila: pila4; } .pila3 { --pila: pila3; } .pila2 { --pila: pila2; } .pila1 { --pila: pila1; }
-@keyframes pila4 { 0% { transform: translateY(0); } 12% { transform: translateY(-14px); } 26% { transform: translateY(0) scale(1.03, .97); } 31%,100% { transform: translateY(0) scale(1); } }
-@keyframes pila3 { 0% { transform: translateY(0); } 14%,22% { transform: translateY(-24px); } 36% { transform: translateY(0) scale(1.03, .97); } 41%,100% { transform: translateY(0) scale(1); } }
-@keyframes pila2 { 0% { transform: translateY(0); } 16%,30% { transform: translateY(-34px); } 46% { transform: translateY(0) scale(1.03, .97); } 51%,100% { transform: translateY(0) scale(1); } }
-@keyframes pila1 { 0% { transform: translateY(0) rotate(0); } 18% { transform: translateY(-48px) rotate(-8deg); } 30% { transform: translateY(-46px) rotate(8deg); } 42% { transform: translateY(-40px) rotate(-7deg); } 52% { transform: translateY(-18px) rotate(5deg); } 58% { transform: translateY(0) rotate(0) scale(1.03, .97); } 63%,100% { transform: translateY(0) rotate(0) scale(1); } }
 
 /* medalla: reflejo metálico recortado con la forma del disco */
 .heroe .ilus.capas .metal { position: absolute; inset: 0; overflow: hidden; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
@@ -340,7 +322,6 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .focos-e { position: absolute; inset: 0; }
 .focos { position: absolute; left: 50%; top: 50%; width: max(100cqw, calc(100cqh * 375 / 675)); height: max(100cqh, calc(100cqw * 675 / 375)); transform: translate(-50%, -50%); pointer-events: none; }
 .foco { position: absolute; transform-origin: var(--o); }
-.foco svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .slide:not(.cerca) .foco { animation-play-state: paused; }
 
 /* ---------- Rendimiento ---------- */
@@ -356,3 +337,40 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   background: repeating-conic-gradient(from 90deg, var(--c) 0deg 4.3deg, transparent 4.7deg 12.6deg, var(--c) 12.857deg);
   -webkit-mask: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.3) 50%, transparent 100%); mask: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.3) 50%, transparent 100%); }
 .slide:not(.activo) .patron-html { animation: none !important; }
+
+/* ---------- Personajes por horario y personalidades (2026-12-09) ---------- */
+/* caminar: el cuerpo sube en cada paso; las patas van alternadas; la cabeza del gallo va adelante y atrás */
+.paso    { animation: paso var(--t, 1.2s) var(--ease-soft) infinite var(--dl, 0s); }
+@keyframes paso { 0%,50%,100% { transform: translateY(0) rotate(calc(var(--r, 1.5deg) * -1)); } 25%,75% { transform: translateY(var(--y, -6px)) rotate(var(--r, 1.5deg)); } }
+.zanca   { animation: zanca var(--t, 1.2s) var(--ease-soft) infinite var(--dl, 0s); }
+@keyframes zanca { 0%,100% { transform: rotate(var(--r, 12deg)); } 50% { transform: rotate(calc(var(--r, 12deg) * -1)); } }
+.picotea { animation: picotea var(--t, 1.2s) var(--ease-soft) infinite var(--dl, 0s); }
+@keyframes picotea { 0%,50%,100% { transform: translate(0, 0) rotate(0); } 25%,75% { transform: translate(var(--x, 4px), 2px) rotate(var(--r, 3deg)); } }
+/* vuelo del turpial: sube y baja, se inclina y se estira un poco con cada aletazo */
+.vuela   { animation: vuela var(--t, 1.8s) var(--ease-soft) infinite var(--dl, 0s); }
+@keyframes vuela { 0%,100% { transform: translateY(0) rotate(-2deg) scale(1.02, .98); } 50% { transform: translateY(var(--y, -12px)) rotate(2deg) scale(.98, 1.03); } }
+.aletea  { animation: aletea var(--t, .55s) var(--ease-soft) infinite var(--dl, 0s); }
+@keyframes aletea { 0%,100% { transform: rotate(0); } 50% { transform: rotate(var(--r, 24deg)); } }
+/* reloj de arena: la arena de arriba baja, la de abajo sube; el chorro titila */
+.vacia   { animation: vacia var(--t, 4.5s) var(--ease-soft) infinite var(--dl, 0s); }
+@keyframes vacia { 0% { transform: scaleY(1); } 82% { transform: scaleY(var(--s, .55)); } 100% { transform: scaleY(1); } }
+.llena   { animation: llena var(--t, 4.5s) var(--ease-soft) infinite var(--dl, 0s); }
+@keyframes llena { 0% { transform: scaleY(var(--s, .7)); } 82% { transform: scaleY(1); } 100% { transform: scaleY(var(--s, .7)); } }
+.fluye   { animation: fluye var(--t, .6s) var(--ease-soft) infinite var(--dl, 0s); }
+@keyframes fluye { 0%,100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(1.06); opacity: .8; } }
+/* despertador: suena un momento y descansa */
+.timbre  { animation: timbre var(--t, 3.2s) var(--ease-soft) infinite var(--dl, 0s); }
+@keyframes timbre { 0%,30%,100% { transform: rotate(0); } 5% { transform: rotate(var(--r, 4deg)); } 10% { transform: rotate(calc(var(--r, 4deg) * -1)); } 15% { transform: rotate(calc(var(--r, 4deg) * .7)); } 20% { transform: rotate(calc(var(--r, 4deg) * -.7)); } 25% { transform: rotate(calc(var(--r, 4deg) * .3)); } }
+.timbre-y { animation: timbre-y var(--t, 3.2s) var(--ease-soft) infinite var(--dl, 0s); }
+@keyframes timbre-y { 0%,30%,100% { transform: translateY(0); } 5%,15%,25% { transform: translateY(var(--y, -4px)); } 10%,20% { transform: translateY(0); } }
+/* tocar la imagen (solo prototipo) cambia de variante */
+.heroe .ilus.rota { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.heroe .ilus.cambia { animation: pop-in .6s var(--ease-out) both !important; }
+.textos.cambia .t { animation: text-in .45s var(--ease-out) both !important; }
+/* guantes: arrancan separados, se acercan y chocan las puntas 2 veces; las chispas salen en cada toque */
+.choque-i { animation: choque-i var(--t, 2.4s) var(--ease-soft) infinite var(--dl, 0s); }
+.choque-d { animation: choque-d var(--t, 2.4s) var(--ease-soft) infinite var(--dl, 0s); }
+.chispas  { animation: chispas var(--t, 2.4s) ease-out infinite var(--dl, 0s); }
+@keyframes choque-i { 0%,100% { transform: translateX(-22px) rotate(-4deg); } 30% { transform: translateX(-1px) rotate(0); } 40% { transform: translateX(-9px) rotate(-2deg); } 50% { transform: translateX(-1px) rotate(0); } 68% { transform: translateX(-22px) rotate(-4deg); } }
+@keyframes choque-d { 0%,100% { transform: translateX(22px) rotate(4deg); } 30% { transform: translateX(1px) rotate(0); } 40% { transform: translateX(9px) rotate(2deg); } 50% { transform: translateX(1px) rotate(0); } 68% { transform: translateX(22px) rotate(4deg); } }
+@keyframes chispas { 0%,27% { opacity: 0; transform: scale(.5); } 31% { opacity: 1; transform: scale(1.1); } 39% { opacity: 0; transform: scale(1.3); } 47% { opacity: 0; transform: scale(.5); } 51% { opacity: 1; transform: scale(1.15); } 62%,100% { opacity: 0; transform: scale(1.35); } }

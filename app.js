@@ -23,30 +23,47 @@
     nota: I('<path d="M9 17V6l10-2v11"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>'),
   };
 
-  const TAM = 220; // tamaño de la imagen central en todas las vistas (el del búho)
+  const TAM = 220; // tamaño por defecto; cada vista usa el de su ilustración en Figma × 1,1 (búho: 200 en Figma → 220)
   const SLIDES = [
     { grad: 'naranja', fondo: ['Rayos', 'Naranja'], dec: ['Oro', 1, 1], ilus: 'logo', w: 170, tam: 253, kicker: 'BETASO RESUMEN', titular: 'Tu año en Betaso', numero: '2026', numCls: 'naranja', sinCuenta: true, detalle: 'Participaste, competiste y te la pasaste bien. Mira todo lo que hiciste este año.', share: false, desliza: 'Desliza para empezar' },
-    { grad: 'morado', fondo: ['Ondas', 'Morado'], dec: ['Morado', 1, 0], ilus: 'calendario', w: 190, kicker: 'TU ANTIGÜEDAD', titular: 'Llevas en Betaso', numero: '214 días', detalle: 'Desde el 2 de mayo de 2026. ¡Ya eres de la casa!' },
-    { grad: 'oro', fondo: ['Fichas', 'Azul'], dec: ['Plata', 1, 0], ilus: 'partidas', w: 200, kicker: 'PARTIDAS', titular: 'Este año, competiste en', numero: '1.248 partidas', detalle: '812 para competir y 436 gratis.', chips: [['Dominó', '612'], ['Truco', '318'], ['Ludo', '198'], ['Caída', '120']] },
-    { grad: 'azul', fondo: ['Burbujas', 'Azul'], dec: ['Oro', 1, 0], ilus: 'reloj', w: 180, kicker: 'TIEMPO EN LA MESA', titular: 'Le dedicaste', numero: '186 horas', detalle: 'Es como ver 124 partidos de fútbol completos.', chips: [['Dominó', '92 h'], ['Truco', '51 h'], ['Ludo', '28 h'], ['Caída', '15 h']] },
-    { grad: 'domino', fondo: ['Escenario', 'Azul'], dec: ['Plata', 1, 0], ilus: 'domino', w: 190, tam: 260, ancha: true, kicker: 'TU JUEGO FAVORITO', titular: 'Tu juego del año fue', numero: 'Dominó', detalle: 'El 49 % de tus partidas fueron de dominó.', barras: [['Dominó', 49], ['Truco', 25], ['Ludo', 16], ['Caída', 10]] },
-    { grad: 'morado', fondo: ['Confeti', 'Naranja'], dec: ['Oro', 1, 1], ilus: 'medalla', w: 180, kicker: 'VICTORIAS', titular: 'Obtuviste', numero: '684 victorias', detalle: 'Te llevas la victoria el 55 % de las veces. ¡Respeto!', chips: [['Dominó', '58 %'], ['Truco', '51 %'], ['Ludo', '49 %'], ['Caída', '60 %']] },
-    { grad: 'azul', fondo: ['Patrón', 'Azul'], dec: ['Plata', 0, 1], ilus: 'buho', w: 190, wc: 220, glow: '#ffcf7a', kicker: 'CUÁNDO COMPITES', titular: 'Eres un', numero: 'Búho nocturno', detalle: 'Tu hora favorita: 11 p. m. Tu mes más activo: octubre.', meses: [20, 26, 31, 28, 40, 44, 52, 61, 70, 96, 84, 45], mesTop: 9 },
-    { grad: 'oro', fondo: ['Rayos', 'Oro'], dec: ['Oro', 1, 1], ilus: 'copa', w: 180, kicker: 'RANKINGS', titular: 'Subiste al podio', numero: '7 veces', detalle: 'Tu mejor puesto: #1 en el ranking diario de dominó.', chips: [['Top 3 diario', '5'], ['Top 3 quincenal', '2'], ['Bienvenida', '#2']] },
-    { grad: 'naranja', fondo: ['Escenario', 'Naranja'], dec: ['Bronce', 1, 0], ilus: 'torneo', w: 180, kicker: 'TORNEOS', titular: 'Participaste en', numero: '23 torneos', detalle: 'Fuiste campeón en 2 y llegaste al top 10 en 9.', chips: [['Campeón', '2'], ['Top 10', '9'], ['Mejor puesto', '1.º']] },
-    { grad: 'oro', fondo: ['Ondas', 'Oro'], dec: ['Oro', 1, 0], ilus: 'fuego', glow: '#ffb35a', w: 180, kicker: 'RACHA DIARIA', titular: 'Tu racha más larga', numero: '32 días', detalle: 'Un mes entero sin faltar. ¡Eso es constancia!', chips: [['Rachas completadas', '6'], ['Giros de ruleta', '14']] },
-    { grad: 'truco', fondo: ['Fichas', 'Naranja'], dec: ['Bronce', 1, 0], ilus: 'truco', w: 160, tam: 250, ancha: true, chica: true, kicker: 'TUS MOMENTOS EN TRUCO', titular: 'En la mesa de truco', stats: [['megafono', '312', 'Trucos cantados'], ['cartas', '248', 'Envidos cantados'], ['flor', '41', 'Flores'], ['estrella', '33', 'Tu mejor envido']] },
-    { grad: 'domino', fondo: ['Cuadrícula', 'Azul'], dec: ['Plata', 1, 0], ilus: 'dominoMesa', w: 160, tam: 260, ancha: true, chica: true, kicker: 'TUS MOMENTOS EN DOMINÓ', titular: 'En la mesa de dominó', stats: [['candado', '58', 'Tranques'], ['pase', '1.204', 'Pases'], ['robar', '873', 'Fichas robadas'], ['trofeo', '356', 'Victorias en dominó']] },
-    { grad: 'ludo', fondo: ['Burbujas', 'Verde'], dec: ['Plata', 1, 0], ilus: 'ludo', w: 160, tam: 250, ancha: true, wc: 210, glow: '#7ef0c4', chica: true, kicker: 'TUS MOMENTOS EN LUDO', titular: 'En el tablero de ludo', stats: [['diana', '286', 'Fichas comidas'], ['dado', '1.530', 'Seises sacados'], ['dado', '410', 'Dobles'], ['trofeo', '97', 'Victorias en ludo']] },
-    { grad: 'caida', fondo: ['Patrón', 'Morado'], dec: ['Morado', 1, 0], ilus: 'caida', w: 160, tam: 250, ancha: true, chica: true, kicker: 'TUS MOMENTOS EN CAÍDA', titular: 'En la mesa de caída', stats: [['nota', 'Cantos', 'Tu modo favorito'], ['juego', '120', 'Partidas de caída'], ['trofeo', '72', 'Victorias en caída'], ['reloj', '15 h', 'Horas en caída']] },
-    { grad: 'verde', fondo: ['Confeti', 'Verde'], dec: ['Plata', 1, 0], ilus: 'guantes', w: 200, kicker: 'REVANCHAS', titular: 'Pediste la revancha', numero: '96 veces', detalle: 'Y te llevaste 54 de ellas. Nunca te rindes.' },
-    { grad: 'morado', fondo: ['Ondas', 'Morado'], dec: ['Morado', 1, 0], ilus: 'emoji', w: 190, kicker: 'TU REACCIÓN FAVORITA', titular: 'Tu emoji del año lo mandaste', numero: '1.032 veces', detalle: 'Tus rivales ya lo conocen de memoria.' },
-    { grad: 'azul', fondo: ['Cuadrícula', 'Azul'], dec: ['Morado', 1, 1], ilus: 'estrella', w: 180, kicker: 'COMPARADO CON TODOS', titular: 'Estás en el', numero: 'Top 5 %', sinCuenta: true, detalle: 'de quienes más compitieron en dominó en 2026.' },
-    { grad: 'naranja', fondo: ['Escenario', 'Naranja'], dec: ['Oro', 1, 1], ilus: 'estrategia', w: 190, kicker: 'TU PERSONALIDAD BETASO', titular: 'Eres', numero: 'El Estratega', detalle: 'Piensas cada movimiento, compites de noche y no le temes a la revancha.', chips: [[null, 'Paciente'], [null, 'Nocturno'], [null, 'Competitivo']] },
-    { grad: 'oro', fondo: ['Burbujas', 'Oro'], dec: ['Oro', 1, 1], ilus: 'monedas', w: 180, kicker: 'TUS RECOMPENSAS', titular: 'Este año recibiste', numero: 'Bs. 48.320,00', detalle: 'En recompensas de partidas, rankings y torneos.', chips: [['Privado', 'Solo tú ves esto']], share: false },
+    { grad: 'morado', fondo: ['Ondas', 'Morado'], dec: ['Morado', 1, 0], ilus: 'calendario', tam: 220, w: 190, kicker: 'TU ANTIGÜEDAD', titular: 'Llevas en Betaso', numero: '214 días', detalle: 'Desde el 2 de mayo de 2026. ¡Ya eres de la casa!' },
+    { grad: 'oro', fondo: ['Fichas', 'Azul'], dec: ['Plata', 1, 0], ilus: 'partidas', tam: 220, w: 200, kicker: 'PARTIDAS', titular: 'Este año, competiste en', numero: '1.248 partidas', detalle: '812 para competir y 436 gratis.', chips: [['Dominó', '612'], ['Truco', '318'], ['Ludo', '198'], ['Caída', '120']] },
+    { grad: 'azul', fondo: ['Burbujas', 'Azul'], dec: ['Oro', 1, 0], ilus: 'reloj', tam: 176, w: 180, kicker: 'TIEMPO EN LA MESA', titular: 'Le dedicaste', numero: '186 horas', detalle: 'Es como ver 124 partidos de fútbol completos.', chips: [['Dominó', '92 h'], ['Truco', '51 h'], ['Ludo', '28 h'], ['Caída', '15 h']] },
+    { grad: 'domino', fondo: ['Escenario', 'Azul'], dec: ['Plata', 1, 0], ilus: 'domino', tam: 253, w: 190, ancha: true, kicker: 'TU JUEGO FAVORITO', titular: 'Tu juego del año fue', numero: 'Dominó', detalle: 'El 49 % de tus partidas fueron de dominó.', barras: [['Dominó', 49], ['Truco', 25], ['Ludo', 16], ['Caída', 10]] },
+    { grad: 'morado', fondo: ['Confeti', 'Naranja'], dec: ['Oro', 1, 1], ilus: 'medalla', tam: 188, w: 180, kicker: 'VICTORIAS', titular: 'Obtuviste', numero: '684 victorias', detalle: 'Te llevas la victoria el 55 % de las veces. ¡Respeto!', chips: [['Dominó', '58 %'], ['Truco', '51 %'], ['Ludo', '49 %'], ['Caída', '60 %']] },
+    { grad: 'azul', fondo: ['Patrón', 'Azul'], dec: ['Plata', 0, 1], ilus: 'buho', tam: 220, variantes: 'horario', w: 190, wc: 220, glow: '#ffcf7a', kicker: 'CUÁNDO COMPITES', titular: 'Eres un', numero: 'Búho nocturno', detalle: 'Tu hora favorita: 11 p. m. Tu mes más activo: octubre.', meses: [20, 26, 31, 28, 40, 44, 52, 61, 70, 96, 84, 45], mesTop: 9 },
+    { grad: 'oro', fondo: ['Rayos', 'Oro'], dec: ['Oro', 1, 1], ilus: 'copa', tam: 220, w: 180, kicker: 'RANKINGS', titular: 'Subiste al podio', numero: '7 veces', detalle: 'Tu mejor puesto: #1 en el ranking diario de dominó.', chips: [['Top 3 diario', '5'], ['Top 3 quincenal', '2'], ['Bienvenida', '#2']] },
+    { grad: 'naranja', fondo: ['Escenario', 'Naranja'], dec: ['Bronce', 1, 0], ilus: 'torneo', tam: 220, w: 180, kicker: 'TORNEOS', titular: 'Participaste en', numero: '23 torneos', detalle: 'Fuiste campeón en 2 y llegaste al top 10 en 9.', chips: [['Campeón', '2'], ['Top 10', '9'], ['Mejor puesto', '1.º']] },
+    { grad: 'oro', fondo: ['Ondas', 'Oro'], dec: ['Oro', 1, 0], ilus: 'fuego', tam: 176, glow: '#ffb35a', w: 180, kicker: 'RACHA DIARIA', titular: 'Tu racha más larga', numero: '32 días', detalle: 'Un mes entero sin faltar. ¡Eso es constancia!', chips: [['Rachas completadas', '6'], ['Giros de ruleta', '14']] },
+    { grad: 'truco', fondo: ['Fichas', 'Naranja'], dec: ['Bronce', 1, 0], ilus: 'truco', tam: 231, w: 160, ancha: true, chica: true, kicker: 'TUS MOMENTOS EN TRUCO', titular: 'En la mesa de truco', stats: [['megafono', '312', 'Trucos cantados'], ['cartas', '248', 'Envidos cantados'], ['flor', '41', 'Flores'], ['estrella', '33', 'Tu mejor envido']] },
+    { grad: 'domino', fondo: ['Cuadrícula', 'Azul'], dec: ['Plata', 1, 0], ilus: 'dominoMesa', tam: 253, w: 160, ancha: true, chica: true, kicker: 'TUS MOMENTOS EN DOMINÓ', titular: 'En la mesa de dominó', stats: [['candado', '58', 'Tranques'], ['pase', '1.204', 'Pases'], ['robar', '873', 'Fichas robadas'], ['trofeo', '356', 'Victorias en dominó']] },
+    { grad: 'ludo', fondo: ['Burbujas', 'Verde'], dec: ['Plata', 1, 0], ilus: 'ludo', tam: 242, w: 160, ancha: true, wc: 210, glow: '#7ef0c4', chica: true, kicker: 'TUS MOMENTOS EN LUDO', titular: 'En el tablero de ludo', stats: [['diana', '286', 'Fichas comidas'], ['dado', '1.530', 'Seises sacados'], ['dado', '410', 'Dobles'], ['trofeo', '97', 'Victorias en ludo']] },
+    { grad: 'caida', fondo: ['Patrón', 'Morado'], dec: ['Morado', 1, 0], ilus: 'caida', tam: 231, w: 160, ancha: true, chica: true, kicker: 'TUS MOMENTOS EN CAÍDA', titular: 'En la mesa de caída', stats: [['nota', 'Cantos', 'Tu modo favorito'], ['juego', '120', 'Partidas de caída'], ['trofeo', '72', 'Victorias en caída'], ['reloj', '15 h', 'Horas en caída']] },
+    { grad: 'verde', fondo: ['Confeti', 'Verde'], dec: ['Plata', 1, 0], ilus: 'guantes', tam: 231, w: 200, kicker: 'REVANCHAS', titular: 'Pediste la revancha', numero: '96 veces', detalle: 'Y te llevaste 54 de ellas. Nunca te rindes.' },
+    { grad: 'morado', fondo: ['Ondas', 'Morado'], dec: ['Morado', 1, 0], ilus: 'emoji', tam: 165, w: 190, kicker: 'TU REACCIÓN FAVORITA', titular: 'Tu emoji del año lo mandaste', numero: '1.032 veces', detalle: 'Tus rivales ya lo conocen de memoria.' },
+    { grad: 'naranja', fondo: ['Escenario', 'Naranja'], dec: ['Oro', 1, 1], ilus: 'estrategia', tam: 220, variantes: 'personalidad', w: 190, kicker: 'TU PERSONALIDAD BETASO', titular: 'Eres', numero: 'El Estratega', detalle: 'Piensas cada movimiento, compites de noche y no le temes a la revancha.', chips: [[null, 'Paciente'], [null, 'Nocturno'], [null, 'Competitivo']] },
     { grad: 'naranja', fondo: ['Confeti', 'Naranja'], dec: ['Oro', 1, 1], final: true, titular: '¡Qué año, Usuario!', detalle: 'Nos vemos en 2027. Mientras tanto, la mesa te espera.',
       resumen: [['Partidas', '1.248'], ['Horas en la mesa', '186 h'], ['Victorias', '684'], ['Juego favorito', 'Dominó'], ['Mejor racha', '11 seguidas'], ['Racha diaria', '32 días'], ['Personalidad', 'El Estratega', 'oro']] },
   ];
+
+  // Intro "Desde que llegaste" (quien lleva menos de 1 año en Betaso). En el prototipo: ?nuevo
+  if (new URLSearchParams(location.search).has('nuevo')) Object.assign(SLIDES[0], { titular: 'Desde que llegaste a Betaso', numero: '87 días', sinCuenta: false, detalle: 'Llegaste hace poco y ya tienes historia. Mírala.' });
+
+  // SOLO PROTOTIPO: tocar la imagen central de estas vistas rota entre las variantes (en el producto, el jugador ve solo la suya)
+  const VARIANTES = {
+    horario: [
+      { ilus: 'buho', tam: 220, numero: 'Búho nocturno', detalle: 'Tu hora favorita: 11 p. m. Tu mes más activo: octubre.' },
+      { ilus: 'gallo', tam: 220, numero: 'Gallo madrugador', detalle: 'Tu hora favorita: 5 a. m. Tu mes más activo: octubre.' },
+      { ilus: 'turpial', tam: 220, numero: 'Turpial mañanero', detalle: 'Tu hora favorita: 10 a. m. Tu mes más activo: octubre.' },
+      { ilus: 'chiguire', tam: 209, numero: 'Chigüire de la tarde', detalle: 'Tu hora favorita: 4 p. m. Tu mes más activo: octubre.' },
+    ],
+    personalidad: [
+      { ilus: 'estrategia', tam: 220, numero: 'El Estratega', detalle: 'Piensas cada movimiento, compites de noche y no le temes a la revancha.', chips: ['Paciente', 'Nocturno', 'Competitivo'] },
+      { ilus: 'paciente', tam: 198, numero: 'El Paciente', detalle: 'Te tomas tu tiempo: cada movimiento cuenta y sabes esperar tu momento.', chips: ['Estratega', 'Nocturno', 'Competitivo'] },
+      { ilus: 'competitivo', tam: 209, numero: 'El Competitivo', detalle: 'Vas por todas: rankings, torneos y revanchas son lo tuyo.', chips: ['Paciente', 'Nocturno', 'Estratega'] },
+      { ilus: 'nocturno', tam: 198, numero: 'El Nocturno', detalle: 'Cuando todos duermen, tú estás en la mesa.', chips: ['Paciente', 'Estratega', 'Competitivo'] },
+    ],
+  };
 
   const $ = (s, r = document) => r.querySelector(s);
   const scroller = $('#scroller'), fondos = $('#fondos'), progreso = $('#progreso');
@@ -84,6 +101,7 @@
     sec.setAttribute('aria-label', `Vista ${i + 1} de ${SLIDES.length}`);
     sec.innerHTML = `<div class="slide-fondo" aria-hidden="true">${window.fondoSVG(s.fondo[0], s.fondo[1], u + 'f')}</div>` + heroe + (textos ? `<div class="textos">${textos}</div>` : '') + extra;
     if (s.final) sec.querySelectorAll('.textos .t').forEach((el, j) => el.style.setProperty('--i', s.resumen.length + j));
+    if (s.variantes) prepararVariantes(sec, s);
     scroller.appendChild(sec);
 
     const b = document.createElement('button');
@@ -91,6 +109,23 @@
     b.addEventListener('click', () => ir(i));
     progreso.appendChild(b);
   });
+
+  function prepararVariantes(sec, s) {
+    const lista = VARIANTES[s.variantes]; let n = 0;
+    const ilus = sec.querySelector('.ilus'); ilus.classList.add('rota'); ilus.setAttribute('role', 'button'); ilus.setAttribute('aria-label', 'Ver otra variante (solo prototipo)');
+    ilus.addEventListener('click', () => {
+      n = (n + 1) % lista.length; const v = lista[n];
+      ilus.innerHTML = window.capasHTML(v.ilus, s.glow); ilus.style.setProperty('--w', v.tam + 'px');
+      const num = sec.querySelector('.numero'), det = sec.querySelector('.detalle'), chips = sec.querySelector('.chips');
+      num.textContent = v.numero; delete num.dataset.orig; det.textContent = v.detalle;
+      if (chips && v.chips) chips.innerHTML = v.chips.map((c) => `<span class="chip"><span class="v">${esc(c)}</span></span>`).join('');
+      const tx = sec.querySelector('.textos');
+      [ilus, tx, chips].forEach((el) => { if (!el) return; el.classList.remove('cambia'); void el.offsetWidth; el.classList.add('cambia'); });
+      if (chips) chips.style.animation = 'text-in .45s var(--ease-out) both';
+    });
+    // precarga de las capas de las otras variantes, solo cuando la vista se acerca (ver activar)
+    sec._precargar = () => { sec._precargar = null; lista.slice(1).forEach((v) => { const d = document.createElement('div'); d.innerHTML = window.capasHTML(v.ilus); d.querySelectorAll('img').forEach((im) => { const i = new Image(); i.src = im.src; }); }); };
+  }
 
   const slides = [...scroller.children], capas = [...fondos.children], puntos = [...progreso.children];
 
@@ -115,18 +150,23 @@
 
   // ---------- activación ----------
   let actual = -1;
+  const temaColor = document.querySelector('meta[name=theme-color]');
   const pieNormal = $('#pie-normal'), pieFinal = $('#pie-final'), btnCompartir = $('#btn-compartir'), desliza = $('#desliza-texto');
   function activar(i) {
     if (i === actual) return;
     actual = i;
     slides.forEach((s, j) => { s.classList.toggle('activo', j === i); s.classList.toggle('cerca', Math.abs(j - i) <= 1); });
     capas.forEach((c, j) => c.classList.toggle('activo', j === i));
+    const [c0, c1] = GRAD[SLIDES[i].grad];
+    document.documentElement.style.setProperty('--pag-0', c0); document.documentElement.style.setProperty('--pag-1', c1);
+    temaColor.setAttribute('content', c0);
     puntos.forEach((p, j) => p.classList.toggle('activo', j === i));
     const s = SLIDES[i];
     pieFinal.hidden = !s.final; pieNormal.hidden = !!s.final;
     btnCompartir.classList.toggle('oculto', s.share === false);
     desliza.textContent = s.desliza || 'Desliza para seguir';
     slides[i].querySelectorAll('[data-cuenta]').forEach(contar);
+    [i - 1, i, i + 1].forEach((j) => slides[j] && slides[j]._precargar && slides[j]._precargar());
     history.replaceState(null, '', '#' + (i + 1));
   }
   const io = new IntersectionObserver((ents) => {
